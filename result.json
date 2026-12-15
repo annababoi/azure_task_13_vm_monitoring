@@ -319,6 +319,35 @@
       }
     },
     {
+  "type": "Microsoft.Compute/virtualMachines/extensions",
+  "apiVersion": "2026-04-01",
+  "name": "[concat(parameters('virtualMachines_matebox_name'), '/AzureMonitorLinuxAgent')]",
+  "location": "denmarkeast",
+  "dependsOn": [
+    "[resourceId('Microsoft.Compute/virtualMachines', parameters('virtualMachines_matebox_name'))]"
+  ],
+  "properties": {
+    "autoUpgradeMinorVersion": true,
+    "enableAutomaticUpgrade": true,
+    "publisher": "Microsoft.Azure.Monitor",
+    "type": "AzureMonitorLinuxAgent",
+    "typeHandlerVersion": "1.0"
+  }
+},
+    {
+  "type": "Microsoft.Insights/dataCollectionRuleAssociations",
+  "apiVersion": "2024-03-11",
+  "name": "mate-dcr-association",
+  "scope": "[format('Microsoft.Compute/virtualMachines/{0}', parameters('virtualMachines_matebox_name'))]",
+  "dependsOn": [
+    "[resourceId('Microsoft.Compute/virtualMachines', parameters('virtualMachines_matebox_name'))]",
+    "[resourceId('Microsoft.Insights/dataCollectionRules', parameters('dataCollectionRules_mate_dcr_name'))]"
+  ],
+  "properties": {
+    "dataCollectionRuleId": "[resourceId('Microsoft.Insights/dataCollectionRules', parameters('dataCollectionRules_mate_dcr_name'))]"
+  }
+},
+    {
       "type": "Microsoft.Network/networkSecurityGroups/securityRules",
       "apiVersion": "2026-03-01",
       "name": "[concat(parameters('networkSecurityGroups_defaultnsg_name'), '/HTTP')]",
